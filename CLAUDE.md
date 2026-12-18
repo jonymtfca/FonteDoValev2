@@ -21,7 +21,7 @@ Site do **Restaurante Fonte do Vale** (Aljezur), https://fontedovale.pt. Pertenc
 ## Estrutura
 
 - `src/data/menu.ts`: ementa (PT + EN). Copiada do site antigo; as traduções EN são do Claude. O Polvo à Lagareiro tem `star: true` (etiqueta "Famoso").
-- `src/data/site.ts`: telefone +351 282 997 334, email, morada (Urbanização Vale da Telha 1 3, 8670-156 Aljezur), coordenadas, URL do mapa, link do Livro de Reclamações, crédito.
+- `src/data/site.ts`: redes sociais (`social`), telefone +351 282 997 334, email, morada (Urbanização Vale da Telha 1 3, 8670-156 Aljezur), coordenadas (37.3042578, -8.8513299, corrigidas pelo João), URL do mapa, link do Livro de Reclamações, crédito.
 - `src/i18n.ts`: todos os textos PT/EN.
 - `src/hooks.ts`: estado "aberto agora" (hora de Lisboa; aberto terça a domingo 10:00–00:00, fechado à segunda), datas.
 - `src/components/`: Header, Hero, About (+Strip), Menu, Gallery (lightbox com `<dialog>`), Forms (Reserve e Contact, `useWeb3Form`), Footer, Logo.
@@ -38,8 +38,9 @@ Site do **Restaurante Fonte do Vale** (Aljezur), https://fontedovale.pt. Pertenc
 
 ## Design (manter coerente)
 
-- Cores: cal `#F3F4EF`, ardósia `#1A2024`, azul azulejo `#1F45C7`, limão `#F2D336`.
-- Tipografia: Archivo Variable (títulos, `font-stretch` até 125%) e Newsreader (texto), ambas auto-alojadas via fontsource.
+- Cores: cal `#F3F4EF`, ardósia `#1A2024`, verde-mar `#0F5F57` (variável `--atl`; substituiu o azul `#1F45C7` a pedido do João), limão `#F2D336`.
+- Tipografia: Inter Variable (com eixo `opsz`) em todo o site, auto-alojada via fontsource. O João pediu uma letra moderna e simples "tipo Apple" (substituiu Archivo + Newsreader).
+- Links sem sublinhado (pedido do João): distinguem-se pela cor e mudam de opacidade ao passar o rato.
 - Ideias centrais: nome enorme no hero sobre a foto da esplanada; ementa estilo quadro de giz com navegação lateral por categoria (chips no telemóvel); a onda do logótipo como forma de separação entre secções; mosaico de galeria; dock Ligar/Reservar no telemóvel.
 - Evitar o aspeto "gerado por IA": sem cartões iguais com sombra, sem etiquetas em maiúsculas por cima de cada título, sem gradientes decorativos, sem animações de entrada em cada secção. Só uma animação de entrada no hero.
 - Armadilha de CSS: em grids de coluna única usar `minmax(0, 1fr)`, nunca `1fr` (senão a página transborda em ecrãs pequenos).
@@ -50,6 +51,8 @@ Site do **Restaurante Fonte do Vale** (Aljezur), https://fontedovale.pt. Pertenc
 - Fecho à segunda-feira (deduzido de "Terça a Domingo") e o horário 10:00–00:00.
 - Etiqueta "Famoso" no Polvo à Lagareiro.
 - Link do Livro de Reclamações no rodapé.
+- Redes sociais no rodapé: Facebook (facebook.com/fontedovale, encontrado numa pesquisa) e Instagram (instagram.com/rfontedovale, dado pelo João).
+- A "rica sobremesa de amêndoa" do texto Sobre vem do site antigo, mas não há sobremesas na ementa.
 - Textos alternativos das fotos da galeria (por exemplo "garrafeira" para as prateleiras de garrafas) e as traduções EN da ementa.
 - Os URLs antigos do Laravel (`/login`, etc.) deixaram de existir.
 

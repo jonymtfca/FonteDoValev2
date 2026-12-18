@@ -31,7 +31,7 @@ export const MENU: Dish[] = [
   d("meat", "Bitoque de Vaca Grelhado", "Grilled Beef Bitoque", "15,90", "Salada, ovo frito e batatas fritas", "Salad, fried egg and fries"),
   d("meat", "Bifinhos de Vitela", "Veal Steaks", "15,90", "Batata rústica, chalotas, cogumelos e espargos", "Rustic potatoes, shallots, mushrooms and asparagus"),
   d("meat", "Secretos de Porco Preto Ibérico", "Iberian Black Pork Secretos", "16,90", "Batatas fritas e legumes salteados", "Fries and sautéed vegetables"),
-  d("meat", "Bife à Casa", "House Steak", "17,90", "Batata à murro, azeite, salsa e alho", "Smashed potatoes, olive oil, parsley and garlic"),
+  d("meat", "Bife à Casa", "House Steak", "17,90", "Batata murro, azeite, salsa e alho", "Smashed potatoes, olive oil, parsley and garlic"),
   d("meat", "Lombinho de Javali", "Wild Boar Loin", "19,90", "Batata murro e legumes salteados", "Smashed potatoes and sautéed vegetables"),
   d("meat", "Picanha", "Picanha", "19,90", "Arroz, feijão preto e batatas fritas", "Rice, black beans and fries"),
   // Peixe

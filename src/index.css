@@ -1,24 +1,22 @@
 /* ==========================================================================
    Fonte do Vale
    Paleta tirada do próprio espaço: cal das paredes, ardósia do quadro de giz,
-   azul azulejo das toalhas e um toque de limão.
+   verde-mar do Atlântico e um toque de limão.
    ========================================================================== */
 :root {
   --cal: #f3f4ef;
   --cal-2: #e4e7df;
   --ardosia: #1a2024;
   --chalk: #edefe9;
-  --atl: #1f45c7;
+  --atl: #0f5f57; /* verde-mar */
   --limao: #f2d336;
   --ink: #1a2024;
-
-  --f-display: "Archivo Variable", "Archivo", system-ui, sans-serif;
-  --f-text: "Newsreader Variable", "Newsreader", Georgia, serif;
-
+  /* Inter: sem serifas, limpa, próxima da letra da Apple. Auto-alojada via fontsource. */
+  --f-display: "Inter Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  --f-text: var(--f-display);
   --gutter: clamp(20px, 4vw, 56px);
   --maxw: 1280px;
   --header-h: 68px;
-
   --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 28'%3E%3Cpath d='M0 28V14C120 0 240 0 360 14S600 28 720 14V28Z'/%3E%3C/svg%3E");
 }
 
@@ -28,11 +26,13 @@ body {
   margin: 0;
   background: var(--cal);
   color: var(--ink);
-  font: 400 clamp(1.05rem, 1rem + 0.25vw, 1.2rem) / 1.6 var(--f-text);
+  font: 400 clamp(1rem, 0.96rem + 0.2vw, 1.125rem) / 1.6 var(--f-text);
+  letter-spacing: -0.006em;
   -webkit-font-smoothing: antialiased;
 }
 img, svg { display: block; max-width: 100%; }
-a { color: inherit; }
+a { color: inherit; text-decoration: none; transition: opacity 0.2s, color 0.2s; }
+a:not(.btn):hover { opacity: 0.7; }
 button, input, textarea { font: inherit; color: inherit; }
 h1, h2, h3, p, ul, dl, dd, figure, address { margin: 0; }
 ul { padding: 0; }
@@ -55,16 +55,15 @@ address { font-style: normal; }
    -------------------------------------------------------------------------- */
 .display {
   font-family: var(--f-display);
-  font-stretch: 125%;
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(2.7rem, 1.3rem + 6.2vw, 7.25rem);
-  line-height: 0.94;
-  letter-spacing: -0.025em;
+  line-height: 0.96;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 .display-md { font-size: clamp(2.1rem, 1.2rem + 3.8vw, 4.4rem); }
-.lead { font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2rem); line-height: 1.3; text-wrap: pretty; }
-.note { font-size: 0.95rem; line-height: 1.5; opacity: 0.8; font-style: italic; }
+.lead { font-size: clamp(1.3rem, 1.05rem + 1vw, 1.8rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; text-wrap: pretty; }
+.note { font-size: 0.95rem; line-height: 1.5; opacity: 0.8; }
 
 /* --------------------------------------------------------------------------
    Botões
@@ -72,7 +71,7 @@ address { font-style: normal; }
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
   padding: 0.85em 1.6em; border: 2px solid transparent; border-radius: 999px;
-  font: 700 0.95rem / 1 var(--f-display); font-stretch: 112%;
+  font: 700 0.95rem / 1 var(--f-display);
   text-decoration: none; cursor: pointer; white-space: nowrap;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -107,7 +106,7 @@ address { font-style: normal; }
   display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
   gap: 16px 56px; margin-bottom: clamp(40px, 6vw, 80px);
 }
-.sec-lead { max-width: 30ch; font-size: 1.25rem; font-style: italic; opacity: 0.8; }
+.sec-lead { max-width: 30ch; font-size: 1.25rem; opacity: 0.8; }
 
 /* --------------------------------------------------------------------------
    Cabeçalho
@@ -123,7 +122,7 @@ address { font-style: normal; }
 .brand-mark { height: 22px; width: auto; }
 .nav { display: flex; gap: 30px; margin-left: auto; }
 .nav a {
-  font: 500 0.95rem var(--f-display); font-stretch: 110%; text-decoration: none;
+  font: 500 0.95rem var(--f-display); text-decoration: none;
   padding-block: 6px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
   transition: background-size 0.25s;
 }
@@ -152,9 +151,9 @@ address { font-style: normal; }
 .sheet-nav { display: flex; flex-direction: column; }
 .sheet-nav a {
   padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); text-decoration: none;
-  font: 800 clamp(1.9rem, 8vw, 3rem) / 1.1 var(--f-display); font-stretch: 125%; letter-spacing: -0.02em;
+  font: 700 clamp(1.9rem, 8vw, 3rem) / 1.1 var(--f-display); letter-spacing: -0.02em;
 }
-.sheet-phone { font: 700 1.3rem var(--f-display); font-stretch: 115%; text-decoration: none; color: var(--limao); }
+.sheet-phone { font: 700 1.3rem var(--f-display); text-decoration: none; color: var(--limao); }
 
 .dock {
   position: fixed; inset: auto 0 0 0; z-index: 45; display: none; gap: 10px;
@@ -176,19 +175,20 @@ address { font-style: normal; }
 .hero-shade {
   position: absolute; inset: 0;
   background:
-    linear-gradient(to bottom, rgba(14, 18, 20, 0.55), rgba(14, 18, 20, 0) 24%),
-    linear-gradient(to top, rgba(14, 18, 20, 0.82), rgba(14, 18, 20, 0) 62%);
+    linear-gradient(to bottom, rgba(14, 18, 20, 0.6), rgba(14, 18, 20, 0) 28%),
+    linear-gradient(to top, rgba(14, 18, 20, 0.88), rgba(14, 18, 20, 0) 70%),
+    rgba(14, 18, 20, 0.38);
 }
 .hero-inner { position: relative; padding-top: calc(var(--header-h) + 48px); padding-bottom: 64px; }
 .hero-row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px 40px; margin-bottom: clamp(20px, 3vw, 40px); }
 .status {
   display: inline-flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 7px 14px 7px 12px;
   border-radius: 999px; background: rgba(14, 18, 20, 0.55); backdrop-filter: blur(6px);
-  font: 500 0.9rem / 1.2 var(--f-display); font-stretch: 108%;
+  font: 500 0.9rem / 1.2 var(--f-display);
 }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: #ff9d84; flex: none; }
 .is-open .dot { background: #58d68d; }
-.tagline { font-size: clamp(1.6rem, 1rem + 2.2vw, 2.7rem); font-style: italic; line-height: 1.12; max-width: 16ch; text-wrap: balance; }
+.tagline { font-size: clamp(1.5rem, 1rem + 2vw, 2.5rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; max-width: 16ch; text-wrap: balance; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .hero-mark { width: 100%; height: auto; }
 
@@ -202,7 +202,7 @@ address { font-style: normal; }
 @keyframes fade { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 
 /* --------------------------------------------------------------------------
-   Faixa azul: morada, horário, telefone
+   Faixa verde-mar: morada, horário, telefone
    -------------------------------------------------------------------------- */
 .strip { --sec-bg: var(--atl); padding-block: 64px 72px; color: #fff; }
 .strip-grid { display: grid; grid-template-columns: 1.2fr 1fr 1.1fr; }
@@ -211,11 +211,10 @@ address { font-style: normal; }
 .strip-text { margin-bottom: 8px; font-size: 1.3rem; line-height: 1.4; }
 .strip-big {
   display: block; margin-bottom: 8px; text-decoration: none;
-  font: 800 clamp(1.5rem, 1rem + 1.7vw, 2.4rem) / 1.1 var(--f-display); font-stretch: 125%; letter-spacing: -0.01em;
+  font: 700 clamp(1.5rem, 1rem + 1.7vw, 2.4rem) / 1.1 var(--f-display); letter-spacing: -0.01em;
 }
-a.strip-big:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .strip-small { opacity: 0.85; font-size: 1rem; }
-.strip-link { display: inline-block; color: var(--limao); text-underline-offset: 0.2em; }
+.strip-link { display: inline-block; color: var(--limao); }
 .strip-link:hover { color: #fff; }
 
 /* --------------------------------------------------------------------------
@@ -226,7 +225,7 @@ a.strip-big:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .about-text { grid-column: 7 / 13; }
 .about-text .lead { margin: 28px 0 32px; }
 .points { display: grid; gap: 12px; margin: 0 0 36px; list-style: none; }
-.points li { display: flex; align-items: center; gap: 14px; font: 600 1rem var(--f-display); font-stretch: 110%; }
+.points li { display: flex; align-items: center; gap: 14px; font: 600 1rem var(--f-display); }
 .points-mark { width: 34px; height: auto; flex: none; color: var(--atl); }
 .about-text > p:not(.lead) { max-width: 56ch; margin-bottom: 1.1em; }
 
@@ -246,7 +245,7 @@ a.strip-big:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .menu-rail ul { display: grid; gap: 2px; list-style: none; margin: 0; }
 .menu-rail a {
   display: flex; align-items: center; gap: 12px; padding: 9px 0; text-decoration: none;
-  font: 600 1.05rem var(--f-display); font-stretch: 112%; color: rgba(237, 239, 233, 0.55);
+  font: 600 1.05rem var(--f-display); color: rgba(237, 239, 233, 0.55);
   transition: color 0.2s;
 }
 .menu-rail a:hover, .menu-rail a.on { color: #fff; }
@@ -256,18 +255,18 @@ a.strip-big:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .cat { padding-bottom: clamp(52px, 7vw, 96px); scroll-margin-top: calc(var(--header-h) + 12px); }
 .cat:last-child { padding-bottom: 0; }
 .cat h3 {
-  margin-bottom: 30px; font: 800 clamp(1.8rem, 1.2rem + 2.4vw, 3rem) / 1 var(--f-display);
-  font-stretch: 125%; letter-spacing: -0.02em;
+  margin-bottom: 30px; font: 700 clamp(1.8rem, 1.2rem + 2.4vw, 3rem) / 1 var(--f-display);
+  letter-spacing: -0.02em;
 }
 .dishes { display: grid; gap: 26px; list-style: none; margin: 0; }
 .dish-top { display: flex; align-items: baseline; gap: 14px; }
 .dish-name { font-size: 1.3rem; font-weight: 500; line-height: 1.25; }
 .dish-dots { flex: 1; min-width: 24px; border-bottom: 2px dotted rgba(237, 239, 233, 0.3); transform: translateY(-0.28em); }
-.dish-price { font: 700 1.05rem var(--f-display); font-stretch: 112%; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.dish-desc { max-width: 58ch; margin-top: 4px; font-size: 1.02rem; line-height: 1.45; font-style: italic; color: rgba(237, 239, 233, 0.66); }
+.dish-price { font: 700 1.05rem var(--f-display); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dish-desc { max-width: 58ch; margin-top: 4px; font-size: 1.02rem; line-height: 1.45; color: rgba(237, 239, 233, 0.66); }
 .tag {
   display: inline-block; margin-left: 12px; padding: 3px 10px; border-radius: 999px; vertical-align: 0.15em;
-  background: var(--limao); color: var(--ardosia); font: 700 0.72rem / 1.4 var(--f-display); font-stretch: 110%;
+  background: var(--limao); color: var(--ardosia); font: 700 0.72rem / 1.4 var(--f-display);
 }
 
 /* --------------------------------------------------------------------------
@@ -309,7 +308,7 @@ a.strip-big:hover { text-decoration: underline; text-underline-offset: 0.18em; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
 .row-3 { grid-template-columns: 1.4fr 1fr 1fr; }
 .field { display: grid; gap: 6px; align-content: start; min-width: 0; }
-.field > label, .label { font: 600 0.9rem var(--f-display); font-stretch: 108%; }
+.field > label, .label { font: 600 0.9rem var(--f-display); }
 .input {
   width: 100%; min-width: 0; padding: 0.4em 0; border: 0; border-bottom: 2px solid color-mix(in srgb, currentColor 45%, transparent);
   border-radius: 0; background: transparent; font-size: 1.2rem; outline: none; transition: border-color 0.2s;
@@ -327,7 +326,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 }
 .stepper button:not(:disabled):hover { background: color-mix(in srgb, currentColor 16%, transparent); }
 .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
-.stepper output { font: 800 1.5rem var(--f-display); font-stretch: 125%; font-variant-numeric: tabular-nums; }
+.stepper output { font: 700 1.5rem var(--f-display); font-variant-numeric: tabular-nums; }
 
 .places { min-width: 0; margin: 0; padding: 0; border: 0; }
 .places legend { margin-bottom: 10px; padding: 0; }
@@ -335,7 +334,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .place {
   position: relative; display: flex; align-items: center; gap: 14px; padding: 8px; cursor: pointer;
   border: 2px solid color-mix(in srgb, currentColor 35%, transparent); border-radius: 12px;
-  font: 700 1rem var(--f-display); font-stretch: 112%; transition: border-color 0.2s, background-color 0.2s;
+  font: 700 1rem var(--f-display); transition: border-color 0.2s, background-color 0.2s;
 }
 .place input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .place img { width: 72px; height: 72px; object-fit: cover; border-radius: 6px; flex: none; }
@@ -345,20 +344,20 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 
 .captcha:empty { display: none; }
 .done { padding: clamp(24px, 4vw, 44px); border: 2px solid var(--limao); border-radius: 12px; display: grid; gap: 14px; justify-items: start; align-content: start; }
-.done h3 { font: 800 clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem) / 1.05 var(--f-display); font-stretch: 125%; letter-spacing: -0.02em; }
+.done h3 { font: 700 clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem) / 1.05 var(--f-display); letter-spacing: -0.02em; }
 .done-mark { width: 56px; height: auto; color: var(--limao); }
-.done-sum { font: 600 1.05rem var(--f-display); font-stretch: 108%; }
+.done-sum { font: 600 1.05rem var(--f-display); }
 .done-light { border-color: var(--atl); }
 
 /* --------------------------------------------------------------------------
    Reservar
    -------------------------------------------------------------------------- */
-.reserve { --sec-bg: var(--atl); color: #fff; color-scheme: dark; }
+.reserve { --sec-bg: var(--ardosia); color: #fff; color-scheme: dark; }
 .reserve-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 112px); align-items: start; }
 .reserve-intro { position: sticky; top: calc(var(--header-h) + 36px); display: grid; gap: 24px; }
 .reserve-intro .lead { max-width: 24ch; }
 .reserve-call { font-size: 1.1rem; }
-.reserve-call a { font: 700 1.1rem var(--f-display); font-stretch: 112%; color: var(--limao); text-underline-offset: 0.2em; }
+.reserve-call a { font: 700 1.1rem var(--f-display); color: var(--limao); }
 .reserve .err { color: #ffd5cc; }
 
 /* --------------------------------------------------------------------------
@@ -372,13 +371,13 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .map-facade { position: relative; display: flex; align-items: flex-end; min-height: 340px; padding: clamp(24px, 4vw, 56px); overflow: hidden; color: #fff; }
 .map-waves { position: absolute; right: -6%; top: 50%; width: min(62%, 760px); height: auto; color: var(--atl); transform: translateY(-50%); }
 .map-copy { position: relative; display: grid; gap: 14px; justify-items: start; }
-.map-addr { font: 800 clamp(1.15rem, 0.9rem + 1.2vw, 1.8rem) / 1.2 var(--f-display); font-stretch: 125%; letter-spacing: -0.01em; }
+.map-addr { font: 700 clamp(1.15rem, 0.9rem + 1.2vw, 1.8rem) / 1.2 var(--f-display); letter-spacing: -0.01em; }
 .map-note { font-size: 0.95rem; opacity: 0.75; }
 .contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 112px); align-items: start; }
 .facts > div { display: grid; grid-template-columns: 130px 1fr; gap: 16px; padding: 18px 0; border-top: 1.5px solid rgba(26, 32, 36, 0.2); }
 .facts > div:last-child { border-bottom: 1.5px solid rgba(26, 32, 36, 0.2); }
-.facts dt { font: 600 0.9rem var(--f-display); font-stretch: 108%; padding-top: 0.25em; }
-.facts a { text-underline-offset: 0.2em; }
+.facts dt { font: 600 0.9rem var(--f-display); padding-top: 0.25em; }
+.facts a { color: var(--atl); font-weight: 500; }
 .hours { display: grid; grid-template-columns: auto 1fr; gap: 4px 24px; }
 
 /* --------------------------------------------------------------------------
@@ -390,8 +389,11 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .ftr-waves { width: 84px; height: auto; color: #fff; }
 .ftr-mark { width: min(100%, 340px); height: auto; color: #fff; }
 .ftr-col { line-height: 1.7; }
-.ftr-col a { text-underline-offset: 0.2em; }
+.ftr-col a { }
 .ftr-links { display: grid; gap: 6px; list-style: none; margin: 0; align-content: start; }
+.ftr-social { display: inline-flex; align-items: center; gap: 8px; }
+.ftr-icon { width: 18px; height: 18px; flex: none; }
+.ftr-legal a { color: inherit; }
 .ftr-legal { margin-top: clamp(48px, 7vw, 88px); font-size: 0.9rem; opacity: 0.65; }
 
 /* --------------------------------------------------------------------------

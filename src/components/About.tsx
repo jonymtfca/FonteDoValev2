@@ -3,7 +3,7 @@ import { SITE } from "../data/site";
 import type { Dict } from "../i18n";
 import { Waves } from "./Logo";
 
-/** Faixa azul com morada, horário e telefone, logo abaixo da foto principal. */
+/** Faixa verde-mar com morada, horário e telefone, logo abaixo da foto principal. */
 export function Strip({ t }: { t: Dict }) {
   return (
     <section className="sec strip" aria-label="Informações">

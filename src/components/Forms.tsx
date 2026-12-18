@@ -24,7 +24,9 @@ function useWeb3Form(t: Dict) {
   const fail = (msg: string) => { setError(msg); setStatus("error"); return false; };
   const sendError = t.errors.send.replace("{phone}", SITE.phone);
 
-  async function submit(fields: Record<string, string>): Promise<boolean> {
+  /** `bot` vem da caixa escondida (honeypot): se estiver marcada, finge sucesso e não envia nada. */
+  async function submit(fields: Record<string, string>, bot = false): Promise<boolean> {
+    if (bot) { setStatus("ok"); return true; }
     if (HCAPTCHA_SITEKEY && !token) return fail(t.errors.captcha);
     if (!WEB3FORMS_KEY) return fail(import.meta.env.DEV ? t.errors.config : sendError);
     setStatus("sending");
@@ -37,7 +39,6 @@ function useWeb3Form(t: Dict) {
           ...fields,
           access_key: WEB3FORMS_KEY,
           from_name: "fontedovale.pt",
-          botcheck: "",
           ...(HCAPTCHA_SITEKEY ? { "h-captcha-response": token } : {}),
         }),
       });
@@ -65,6 +66,10 @@ function useWeb3Form(t: Dict) {
   };
 }
 
+/** Caixa invisível para pessoas; os bots que preenchem tudo marcam-na. */
+const isBot = (e: FormEvent<HTMLFormElement>) =>
+  (e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.checked ?? false;
+
 function Honeypot() {
   return <input type="checkbox" name="botcheck" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />;
 }
@@ -85,9 +90,10 @@ export function Reserve({ t }: { t: Dict }) {
   const on = (k: keyof typeof EMPTY) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF((p) => ({ ...p, [k]: e.target.value }));
 
-  async function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     if (closed) return;
+    const bot = isBot(e);
     const ok = await form.submit({
       subject: `Pedido de reserva: ${f.name}, ${f.people} pax, ${formatDate(f.date)} ${f.time}`,
       replyto: f.email,
@@ -99,7 +105,7 @@ export function Reserve({ t }: { t: Dict }) {
       pessoas: String(f.people),
       lugar: f.place,
       notas: f.message,
-    });
+    }, bot);
     if (ok) { setDone(f); setF(EMPTY); }
   }
 
@@ -210,8 +216,9 @@ export function Contact({ t }: { t: Dict }) {
   const on = (k: keyof typeof f) => (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) =>
     setF((p) => ({ ...p, [k]: e.target.value }));
 
-  async function onSubmit(e: FormEvent) {
+  async function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    const bot = isBot(e);
     const ok = await form.submit({
       subject: `Contacto do site: ${f.subject}`,
       replyto: f.email,
@@ -219,7 +226,7 @@ export function Contact({ t }: { t: Dict }) {
       email: f.email,
       assunto: f.subject,
       mensagem: f.message,
-    });
+    }, bot);
     if (ok) { setSent(true); setF({ name: "", email: "", subject: "", message: "" }); }
   }
 

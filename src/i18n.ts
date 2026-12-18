@@ -41,7 +41,7 @@ const pt = {
   reserve: {
     title: "Reserva uma mesa",
     intro: "Preenche o pedido e entramos em contacto para confirmar.",
-    note: "Nota: o pedido de reserva não fica automaticamente confirmado. Está sujeito a confirmação por parte do restaurante, que entrará em contacto consigo brevemente.",
+    note: "Nota: o pedido de reserva não fica automaticamente confirmado. Está sujeito a confirmação por parte do restaurante, que entrará em contacto contigo brevemente.",
     callInstead: "Preferes ligar?",
     name: "Nome", email: "Email", phone: "Telefone", date: "Data", time: "Hora", people: "Pessoas", place: "Lugar",
     interior: "Interior", terrace: "Esplanada",
@@ -68,7 +68,7 @@ const pt = {
     doneTitle: "Mensagem enviada", doneBody: "Obrigado! Respondemos assim que possível.", again: "Enviar outra mensagem",
     map: { show: "Ver mapa", note: "O mapa é carregado a partir do Google Maps.", title: "Mapa com a localização do restaurante" },
   },
-  footer: { complaints: "Livro de Reclamações", rights: "Todos os direitos reservados", by: "Site por" },
+  footer: { complaints: "Livro de Reclamações", rights: "Todos os direitos reservados", follow: "Segue-nos" },
 };
 
 export type Dict = typeof pt;
@@ -138,7 +138,7 @@ const en: Dict = {
     doneTitle: "Message sent", doneBody: "Thank you! We'll reply as soon as we can.", again: "Send another message",
     map: { show: "Show map", note: "The map is loaded from Google Maps.", title: "Map showing the restaurant's location" },
   },
-  footer: { complaints: "Complaints book", rights: "All rights reserved", by: "Site by" },
+  footer: { complaints: "Complaints book", rights: "All rights reserved", follow: "Follow us" },
 };
 
 export const DICT: Record<Lang, Dict> = { pt, en };

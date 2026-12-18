@@ -32,10 +32,10 @@ export default function App() {
       <main>
         <Hero t={t} />
         <Strip t={t} />
+        <Reserve t={t} />
         <About t={t} />
         <Menu t={t} lang={lang} />
         <Gallery t={t} />
-        <Reserve t={t} />
         <Contact t={t} />
       </main>
       <Footer t={t} />
