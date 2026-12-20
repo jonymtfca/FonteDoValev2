@@ -369,7 +369,7 @@ textarea.input { resize: vertical; min-height: 96px; line-height: 1.5; }
 .map { margin-bottom: clamp(40px, 6vw, 72px); background: var(--ardosia); }
 .map iframe { display: block; width: 100%; height: min(60vh, 460px); border: 0; }
 .map-facade { position: relative; display: flex; align-items: flex-end; min-height: 340px; padding: clamp(24px, 4vw, 56px); overflow: hidden; color: #fff; }
-.map-waves { position: absolute; right: -6%; top: 50%; width: min(62%, 760px); height: auto; color: var(--atl); transform: translateY(-50%); }
+.map-waves { position: absolute; right: -6%; top: 50%; width: min(62%, 760px); height: auto; color: #fff; transform: translateY(-50%); }
 .map-copy { position: relative; display: grid; gap: 14px; justify-items: start; }
 .map-addr { font: 700 clamp(1.15rem, 0.9rem + 1.2vw, 1.8rem) / 1.2 var(--f-display); letter-spacing: -0.01em; }
 .map-note { font-size: 0.95rem; opacity: 0.75; }
