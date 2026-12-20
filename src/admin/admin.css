@@ -147,3 +147,6 @@ i { font-style: normal; font-weight: 400; color: #6d736c; }
   .ad-move { flex: 1 1 100%; }
   .ad-move select { width: 100%; }
 }
+
+.ad-crash { display: grid; gap: 14px; width: 100%; max-width: 420px; padding: 28px 24px; border-radius: 16px; background: var(--cal); }
+.ad-crash h1 { font-size: 1.4rem; }
