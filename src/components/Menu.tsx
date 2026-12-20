@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { MENU, type Cat } from "../data/menu";
 import type { Dict, Lang } from "../i18n";
+import { useMenu } from "../useMenu";
 import { Waves } from "./Logo";
 
-const CATS: Cat[] = ["starters", "meat", "fish", "burgers", "salads", "others"];
-
 export function Menu({ t, lang }: { t: Dict; lang: Lang }) {
-  const [active, setActive] = useState<Cat>("starters");
+  const { sections } = useMenu();
+  const [active, setActive] = useState(sections[0]?.id ?? "");
+  const ids = sections.map((s) => s.id).join(" ");
   const rail = useRef<HTMLUListElement>(null);
 
   // Marca a categoria que está a atravessar a zona central do ecrã.
@@ -14,17 +14,17 @@ export function Menu({ t, lang }: { t: Dict; lang: Lang }) {
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          if (e.isIntersecting) setActive(e.target.id.replace("cat-", "") as Cat);
+          if (e.isIntersecting) setActive(e.target.id.replace("cat-", ""));
         }
       },
       { rootMargin: "-30% 0px -60% 0px" },
     );
-    CATS.forEach((c) => {
+    ids.split(" ").forEach((c) => {
       const el = document.getElementById(`cat-${c}`);
       if (el) io.observe(el);
     });
     return () => io.disconnect();
-  }, []);
+  }, [ids]);
 
   // No telemóvel a barra de categorias desliza para mostrar a ativa.
   useEffect(() => {
@@ -46,11 +46,11 @@ export function Menu({ t, lang }: { t: Dict; lang: Lang }) {
         <div className="menu-grid">
           <nav className="menu-rail" aria-label={t.menu.rail}>
             <ul ref={rail}>
-              {CATS.map((c) => (
+              {sections.map(({ id: c, pt, en }) => (
                 <li key={c}>
                   <a href={`#cat-${c}`} className={active === c ? "on" : undefined} aria-current={active === c ? "true" : undefined}>
                     <Waves className="rail-mark" />
-                    {t.menu.cats[c]}
+                    {lang === "en" && en ? en : pt}
                   </a>
                 </li>
               ))}
@@ -58,17 +58,17 @@ export function Menu({ t, lang }: { t: Dict; lang: Lang }) {
           </nav>
 
           <div className="menu-body">
-            {CATS.map((c) => (
+            {sections.map(({ id: c, pt, en, dishes }) => (
               <section key={c} id={`cat-${c}`} className="cat" aria-labelledby={`h-${c}`}>
-                <h3 id={`h-${c}`}>{t.menu.cats[c]}</h3>
+                <h3 id={`h-${c}`}>{lang === "en" && en ? en : pt}</h3>
                 <ul className="dishes">
-                  {MENU.filter((d) => d.cat === c).map((d) => {
-                    const desc = lang === "pt" ? d.dpt : d.den;
+                  {dishes.map((d, i) => {
+                    const desc = lang === "en" ? d.den || d.dpt : d.dpt;
                     return (
-                      <li key={d.pt}>
+                      <li key={i}>
                         <div className="dish-top">
                           <span className="dish-name">
-                            {lang === "pt" ? d.pt : d.en}
+                            {lang === "en" && d.en ? d.en : d.pt}
                             {d.star && <span className="tag">{t.menu.famous}</span>}
                           </span>
                           <span className="dish-dots" aria-hidden="true" />

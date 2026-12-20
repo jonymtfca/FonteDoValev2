@@ -15,12 +15,17 @@ Site do **Restaurante Fonte do Vale** (Aljezur), https://fontedovale.pt. Pertenc
 
 - Vite 8, React 19, TypeScript 6. **Node 22** (no Mac do João, o Herd tinha Node 16 por defeito: `export NVM_DIR="$HOME/Library/Application Support/Herd/config/nvm"; . "$NVM_DIR/nvm.sh"; nvm use 22`).
 - `npm install`, `npm run dev`, `npm run build` (gera `dist/`).
-- Publicação: o Cloudflare corre `npm run build` e `npx wrangler deploy`. A configuração está em `wrangler.jsonc` (assets em `./dist`) e `.nvmrc` (22). O nome em `wrangler.jsonc` tem de coincidir com o do projeto (`fontedovale`).
+- Publicação: o Cloudflare corre `npm run build` e `npx wrangler deploy`. A configuração está em `wrangler.jsonc` (Worker `worker/index.ts`, assets em `./dist`, KV `MENU`) e `.nvmrc` (22). O nome em `wrangler.jsonc` tem de coincidir com o do projeto (`fontedovale`).
+- Testar a API e o /admin localmente: `npm run worker` (build + `wrangler dev` em http://localhost:8787, com KV local). A palavra-passe local vem de `.dev.vars` (`ADMIN_PASSWORD=...`, não vai para o git). `npm run dev` funciona sem API (usa a ementa do ficheiro) e faz proxy de `/api` para o 8787 se o `wrangler dev` estiver a correr.
 - Variáveis de ambiente (definidas no `.env` local e nas variáveis de **build** do Cloudflare, porque o Vite as incorpora no build): `VITE_WEB3FORMS_KEY`, `VITE_HCAPTCHA_SITEKEY` (opcional). Nunca fazer commit do `.env`.
+- Segredo do Worker (em tempo de execução, não de build): `ADMIN_PASSWORD`, a palavra-passe do /admin. Define-se no painel do Cloudflare (Worker → Settings → Variables and Secrets → tipo Secret). Mínimo 8 caracteres; sem ela o /admin diz que não está configurado.
 
 ## Estrutura
 
-- `src/data/menu.ts`: ementa (PT + EN). Copiada do site antigo; as traduções EN são do Claude. O Polvo à Lagareiro tem `star: true` (etiqueta "Famoso").
+- **Ementa editável**: a prima edita-a em `/admin/` (palavra-passe), que grava no Cloudflare KV (chave `menu`; as últimas 30 versões em `menu:history`, recuperáveis em "Versões"). O site lê `/api/menu` (`src/useMenu.ts`) e, até chegar a resposta ou se o KV estiver vazio, mostra a ementa de `src/data/menu.ts`.
+- `src/data/menu.ts`: formato da ementa (secções com pratos; EN opcional, com o PT como reserva), ementa inicial (`DEFAULT_MENU`, copiada do site antigo, traduções EN do Claude) e validação (`normalizeMenu`), partilhada pelo site, pelo /admin e pelo Worker. O Polvo à Lagareiro tem `star: true` (etiqueta "Famoso"). **Alterar este ficheiro não muda a ementa em produção** depois de a prima ter guardado alguma vez no /admin.
+- `worker/index.ts`: API (`GET/PUT /api/menu`, `POST /api/login`, `GET /api/history`). Só `/api/*` passa pelo Worker (`run_worker_first`); o resto são ficheiros estáticos.
+- `admin/index.html` + `src/admin/`: página de edição (segunda entrada do Vite, `noindex`, bloqueada no robots.txt). Pensada para o telemóvel.
 - `src/data/site.ts`: redes sociais (`social`), telefone +351 282 997 334, email, morada (Urbanização Vale da Telha 1 3, 8670-156 Aljezur), coordenadas (37.3042578, -8.8513299, corrigidas pelo João), URL do mapa, link do Livro de Reclamações, crédito.
 - `src/i18n.ts`: todos os textos PT/EN.
 - `src/hooks.ts`: estado "aberto agora" (hora de Lisboa; aberto terça a domingo 10:00–00:00, fechado à segunda), datas.
@@ -67,4 +72,4 @@ Site do **Restaurante Fonte do Vale** (Aljezur), https://fontedovale.pt. Pertenc
 
 - Rever alterações visuais com `npm run dev` em desktop e telemóvel antes de fazer commit.
 - Fazer `npm run build` antes de push; um push para `main` publica em produção.
-- Alterações de ementa: só `src/data/menu.ts` (PT e EN).
+- Alterações de ementa: é a prima que as faz em `/admin/`. Mudar `src/data/menu.ts` só afeta a ementa inicial (ou a reserva enquanto a API não responde).

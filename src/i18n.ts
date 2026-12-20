@@ -1,5 +1,3 @@
-import type { Cat } from "./data/menu";
-
 export type Lang = "pt" | "en";
 export type OpenKind = "open" | "closedToday" | "closedMonday";
 
@@ -30,7 +28,6 @@ const pt = {
     intro: "Confere a nossa saborosa ementa.",
     rail: "Categorias da ementa",
     famous: "Famoso",
-    cats: { starters: "Entradas", meat: "Carnes", fish: "Peixe", burgers: "Hambúrgueres", salads: "Saladas", others: "Outros" } satisfies Record<Cat, string>,
   },
   gallery: {
     title: "Galeria",
@@ -100,7 +97,6 @@ const en: Dict = {
     intro: "Check out our tasty menu.",
     rail: "Menu categories",
     famous: "Famous",
-    cats: { starters: "Starters", meat: "Meat", fish: "Fish", burgers: "Burgers", salads: "Salads", others: "Others" },
   },
   gallery: {
     title: "Gallery",

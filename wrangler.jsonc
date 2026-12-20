@@ -1,5 +1,14 @@
 {
   "name": "fontedovale",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" }
+  "main": "./worker/index.ts",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Só os pedidos /api/* passam pelo Worker; o resto é servido diretamente.
+    "run_worker_first": ["/api/*"]
+  },
+  // A ementa editada em /admin. Sem "id": o primeiro deploy cria o KV sozinho.
+  "kv_namespaces": [{ "binding": "MENU" }],
+  "observability": { "enabled": true }
 }
