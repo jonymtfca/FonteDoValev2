@@ -97,17 +97,17 @@ function Login({ onLogin }: { onLogin: (p: string) => void }) {
   }
 
   return (
-    <main className="ad-login">
+    <main className="ed-login">
       <form onSubmit={submit}>
-        <Wordmark className="ad-login-logo" />
+        <Wordmark className="ed-login-logo" />
         <h1>Editar ementa</h1>
-        <label className="ad-field">
+        <label className="ed-field">
           <span>Palavra-passe</span>
           <input type="password" autoComplete="current-password" value={value} onChange={(e) => setValue(e.target.value)} autoFocus required />
         </label>
-        {error && <p className="ad-error" role="alert">{error}</p>}
-        <button className="ad-btn ad-primary" disabled={busy || !value}>{busy ? "A entrar…" : "Entrar"}</button>
-        <p className="ad-small">Fica guardada neste dispositivo até carregares em “Sair”.</p>
+        {error && <p className="ed-error" role="alert">{error}</p>}
+        <button className="ed-btn ed-primary" disabled={busy || !value}>{busy ? "A entrar…" : "Entrar"}</button>
+        <p className="ed-small">Fica guardada neste dispositivo até carregares em “Sair”.</p>
       </form>
     </main>
   );
@@ -290,9 +290,9 @@ function Editor({ pass, onLogout }: { pass: string; onLogout: () => void }) {
 
   return (
     <div className="ad">
-      <header className="ad-top">
-        <div className="ad-wrap ad-top-in">
-          <span className="ad-brand"><Waves className="ad-waves" /> Ementa</span>
+      <header className="ed-top">
+        <div className="ed-wrap ed-top-in">
+          <span className="ed-brand"><Waves className="ed-waves" /> Ementa</span>
           <nav>
             <a href="/#ementa" target="_blank" rel="noopener">Ver site</a>
             <button type="button" onClick={() => historyRef.current?.showModal()}>Versões</button>
@@ -301,61 +301,61 @@ function Editor({ pass, onLogout }: { pass: string; onLogout: () => void }) {
         </div>
       </header>
 
-      <main className="ad-wrap ad-main">
+      <main className="ed-wrap ed-main">
         {loadError && (
-          <div className="ad-note">
+          <div className="ed-note">
             <p>Não foi possível carregar a ementa.</p>
-            <button className="ad-btn" onClick={load}>Tentar outra vez</button>
+            <button className="ed-btn" onClick={load}>Tentar outra vez</button>
           </div>
         )}
-        {!secs && !loadError && <p className="ad-small">A carregar…</p>}
+        {!secs && !loadError && <p className="ed-small">A carregar…</p>}
 
         {secs && (
           <>
-            <p className="ad-intro">
+            <p className="ed-intro">
               Toca numa secção para a abrir e num prato para o alterar. Nada muda no site até carregares em <strong>Guardar</strong>.
               {savedAt ? <> Última gravação: {fmtDate(savedAt)}.</> : <> Ainda não foi guardada nenhuma alteração: esta é a ementa inicial do site.</>}
             </p>
 
-            <ol className="ad-secs">
+            <ol className="ed-secs">
               {secs.map((s, si) => (
                 <li key={s.id}>
-                  <details className="ad-sec" open={open.has(s.id)} onToggle={(e) => toggle(s.id, e.currentTarget.open)}>
+                  <details className="ed-sec" open={open.has(s.id)} onToggle={(e) => toggle(s.id, e.currentTarget.open)}>
                     <summary>
-                      <span className="ad-sec-name">{s.pt || <em>Secção sem nome</em>}</span>
-                      <span className="ad-count">{s.dishes.length} {s.dishes.length === 1 ? "prato" : "pratos"}</span>
+                      <span className="ed-sec-name">{s.pt || <em>Secção sem nome</em>}</span>
+                      <span className="ed-count">{s.dishes.length} {s.dishes.length === 1 ? "prato" : "pratos"}</span>
                     </summary>
 
-                    <div className="ad-sec-body">
-                      <div className="ad-row2">
-                        <label className="ad-field">
+                    <div className="ed-sec-body">
+                      <div className="ed-row2">
+                        <label className="ed-field">
                           <span>Nome da secção</span>
                           <input id={`sec-${s.id}`} value={s.pt} onChange={(e) => setSection(si, { pt: e.target.value })} aria-invalid={showProblems && !s.pt.trim()} />
                         </label>
-                        <label className="ad-field">
+                        <label className="ed-field">
                           <span>Em inglês <i>(opcional)</i></span>
                           <input value={s.en ?? ""} onChange={(e) => setSection(si, { en: e.target.value })} lang="en" />
                         </label>
                       </div>
 
-                      <ul className="ad-dishes">
+                      <ul className="ed-dishes">
                         {s.dishes.map((d, di) => (
                           <li key={d.k}>
-                            <details className="ad-dish" open={open.has(d.k)} onToggle={(e) => toggle(d.k, e.currentTarget.open)}>
+                            <details className="ed-dish" open={open.has(d.k)} onToggle={(e) => toggle(d.k, e.currentTarget.open)}>
                               <summary>
-                                <span className="ad-dish-name">
+                                <span className="ed-dish-name">
                                   {d.pt || <em>Prato novo</em>}
-                                  {d.star && <span className="ad-tag">Famoso</span>}
+                                  {d.star && <span className="ed-tag">Famoso</span>}
                                 </span>
-                                <span className="ad-price">{d.price ? `${d.price} €` : <em>sem preço</em>}</span>
+                                <span className="ed-price">{d.price ? `${d.price} €` : <em>sem preço</em>}</span>
                               </summary>
-                              <div className="ad-dish-body">
-                                <div className="ad-row-name">
-                                  <label className="ad-field">
+                              <div className="ed-dish-body">
+                                <div className="ed-row-name">
+                                  <label className="ed-field">
                                     <span>Nome</span>
                                     <input id={`name-${d.k}`} value={d.pt} onChange={(e) => setDish(si, di, { pt: e.target.value })} aria-invalid={showProblems && !d.pt.trim()} />
                                   </label>
-                                  <label className="ad-field ad-field-price">
+                                  <label className="ed-field ed-field-price">
                                     <span>Preço (€)</span>
                                     <input
                                       inputMode="decimal"
@@ -367,32 +367,32 @@ function Editor({ pass, onLogout }: { pass: string; onLogout: () => void }) {
                                     />
                                   </label>
                                 </div>
-                                <label className="ad-field">
+                                <label className="ed-field">
                                   <span>Descrição <i>(opcional)</i></span>
                                   <textarea rows={2} value={d.dpt ?? ""} onChange={(e) => setDish(si, di, { dpt: e.target.value })} />
                                 </label>
-                                <label className="ad-check">
+                                <label className="ed-check">
                                   <input type="checkbox" checked={!!d.star} onChange={(e) => setDish(si, di, { star: e.target.checked })} />
                                   Mostrar etiqueta “Famoso”
                                 </label>
 
-                                <details className="ad-en">
+                                <details className="ed-en">
                                   <summary>Texto em inglês {d.en || d.den ? "" : <i>(vazio: o site em inglês mostra o português)</i>}</summary>
-                                  <label className="ad-field">
+                                  <label className="ed-field">
                                     <span>Nome em inglês</span>
                                     <input lang="en" value={d.en ?? ""} onChange={(e) => setDish(si, di, { en: e.target.value })} />
                                   </label>
-                                  <label className="ad-field">
+                                  <label className="ed-field">
                                     <span>Descrição em inglês</span>
                                     <textarea lang="en" rows={2} value={d.den ?? ""} onChange={(e) => setDish(si, di, { den: e.target.value })} />
                                   </label>
                                 </details>
 
-                                <div className="ad-actions">
-                                  <button type="button" className="ad-btn" onClick={() => moveDish(si, di, -1)} disabled={di === 0} aria-label="Subir prato">↑ Subir</button>
-                                  <button type="button" className="ad-btn" onClick={() => moveDish(si, di, 1)} disabled={di === s.dishes.length - 1} aria-label="Descer prato">↓ Descer</button>
+                                <div className="ed-actions">
+                                  <button type="button" className="ed-btn" onClick={() => moveDish(si, di, -1)} disabled={di === 0} aria-label="Subir prato">↑ Subir</button>
+                                  <button type="button" className="ed-btn" onClick={() => moveDish(si, di, 1)} disabled={di === s.dishes.length - 1} aria-label="Descer prato">↓ Descer</button>
                                   {secs.length > 1 && (
-                                    <label className="ad-move">
+                                    <label className="ed-move">
                                       <span className="sr">Mudar de secção</span>
                                       <select value="" onChange={(e) => e.target.value && dishToSection(si, di, e.target.value)}>
                                         <option value="">Mudar de secção…</option>
@@ -402,7 +402,7 @@ function Editor({ pass, onLogout }: { pass: string; onLogout: () => void }) {
                                       </select>
                                     </label>
                                   )}
-                                  <button type="button" className="ad-btn ad-danger" onClick={() => removeDish(si, di)}>Apagar prato</button>
+                                  <button type="button" className="ed-btn ed-danger" onClick={() => removeDish(si, di)}>Apagar prato</button>
                                 </div>
                               </div>
                             </details>
@@ -410,12 +410,12 @@ function Editor({ pass, onLogout }: { pass: string; onLogout: () => void }) {
                         ))}
                       </ul>
 
-                      <button type="button" className="ad-btn ad-add" onClick={() => addDish(si)}>+ Adicionar prato</button>
+                      <button type="button" className="ed-btn ed-add" onClick={() => addDish(si)}>+ Adicionar prato</button>
 
-                      <div className="ad-actions ad-sec-actions">
-                        <button type="button" className="ad-btn" onClick={() => moveSection(si, -1)} disabled={si === 0}>↑ Subir secção</button>
-                        <button type="button" className="ad-btn" onClick={() => moveSection(si, 1)} disabled={si === secs.length - 1}>↓ Descer secção</button>
-                        <button type="button" className="ad-btn ad-danger" onClick={() => removeSection(si)}>Apagar secção</button>
+                      <div className="ed-actions ed-sec-actions">
+                        <button type="button" className="ed-btn" onClick={() => moveSection(si, -1)} disabled={si === 0}>↑ Subir secção</button>
+                        <button type="button" className="ed-btn" onClick={() => moveSection(si, 1)} disabled={si === secs.length - 1}>↓ Descer secção</button>
+                        <button type="button" className="ed-btn ed-danger" onClick={() => removeSection(si)}>Apagar secção</button>
                       </div>
                     </div>
                   </details>
@@ -423,26 +423,26 @@ function Editor({ pass, onLogout }: { pass: string; onLogout: () => void }) {
               ))}
             </ol>
 
-            <button type="button" className="ad-btn ad-add" onClick={addSection}>+ Adicionar secção</button>
+            <button type="button" className="ed-btn ed-add" onClick={addSection}>+ Adicionar secção</button>
           </>
         )}
       </main>
 
       {secs && (
-        <footer className="ad-bar">
-          <div className="ad-wrap">
+        <footer className="ed-bar">
+          <div className="ed-wrap">
             {showProblems && issues.length > 0 && (
-              <div className="ad-problems" role="alert">
+              <div className="ed-problems" role="alert">
                 <p>Falta preencher antes de guardar:</p>
                 <ul>{issues.slice(0, 5).map((p) => <li key={p}>{p}</li>)}</ul>
               </div>
             )}
-            <div className="ad-bar-in">
-              <p className={`ad-status ${status?.kind ?? ""}`} role="status">
+            <div className="ed-bar-in">
+              <p className={`ed-status ${status?.kind ?? ""}`} role="status">
                 {status?.text ?? (dirty ? "Tens alterações por guardar." : "Sem alterações.")}
               </p>
-              {dirty && <button type="button" className="ad-btn ad-ghost" onClick={discard}>Desfazer</button>}
-              <button type="button" className="ad-btn ad-primary" onClick={save} disabled={!dirty || saving}>
+              {dirty && <button type="button" className="ed-btn ed-ghost" onClick={discard}>Desfazer</button>}
+              <button type="button" className="ed-btn ed-primary" onClick={save} disabled={!dirty || saving}>
                 {saving ? "A guardar…" : "Guardar"}
               </button>
             </div>
@@ -490,27 +490,27 @@ function History({ dialogRef, pass, onUse, onUnauthorized }: {
   }, []);
 
   return (
-    <dialog ref={dialogRef} className="ad-dialog" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
-      <div className="ad-dialog-in">
+    <dialog ref={dialogRef} className="ed-dialog" onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }}>
+      <div className="ed-dialog-in">
         <h2>Versões anteriores</h2>
-        <p className="ad-small">Cada vez que guardas, a versão anterior fica aqui (as últimas 30). Escolhe uma para a voltar a editar.</p>
-        {error && <p className="ad-error">Não foi possível carregar as versões.</p>}
-        {!versions && !error && <p className="ad-small">A carregar…</p>}
+        <p className="ed-small">Cada vez que guardas, a versão anterior fica aqui (as últimas 30). Escolhe uma para a voltar a editar.</p>
+        {error && <p className="ed-error">Não foi possível carregar as versões.</p>}
+        {!versions && !error && <p className="ed-small">A carregar…</p>}
         {versions && versions.length === 0 && <p>Ainda não há versões anteriores.</p>}
         {versions && versions.length > 0 && (
-          <ul className="ad-versions">
+          <ul className="ed-versions">
             {versions.map((v, i) => {
               const n = v.menu.sections.reduce((a, s) => a + s.dishes.length, 0);
               return (
                 <li key={i}>
-                  <span>{v.savedAt ? fmtDate(v.savedAt) : "Ementa inicial do site"} <span className="ad-small">· {n} pratos</span></span>
-                  <button type="button" className="ad-btn" onClick={() => onUse(v.menu)}>Usar esta</button>
+                  <span>{v.savedAt ? fmtDate(v.savedAt) : "Ementa inicial do site"} <span className="ed-small">· {n} pratos</span></span>
+                  <button type="button" className="ed-btn" onClick={() => onUse(v.menu)}>Usar esta</button>
                 </li>
               );
             })}
           </ul>
         )}
-        <form method="dialog"><button className="ad-btn ad-ghost">Fechar</button></form>
+        <form method="dialog"><button className="ed-btn ed-ghost">Fechar</button></form>
       </div>
     </dialog>
   );

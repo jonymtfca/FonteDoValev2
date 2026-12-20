@@ -11,12 +11,12 @@ class Boundary extends Component<{ children: ReactNode }, { error: Error | null 
   render() {
     if (!this.state.error) return this.props.children;
     return (
-      <main className="ad-login">
-        <div className="ad-crash">
+      <main className="ed-login">
+        <div className="ed-crash">
           <h1>Algo correu mal</h1>
           <p>Se o browser estiver a traduzir a página, desliga a tradução. Depois recarrega a página.</p>
-          <p className="ad-small">Erro: {this.state.error.message}</p>
-          <button className="ad-btn ad-primary" onClick={() => location.reload()}>Recarregar</button>
+          <p className="ed-small">Erro: {this.state.error.message}</p>
+          <button className="ed-btn ed-primary" onClick={() => location.reload()}>Recarregar</button>
         </div>
       </main>
     );
